@@ -1,6 +1,7 @@
 {
-  "name": "sautilink-newsroom",
+  "name": "blog",
   "main": "src/index.js",
   "compatibility_date": "2026-11-29",
-  "workers_dev": true
+  "workers_dev": false,
+  "preview_urls": false
 }
