@@ -1,0 +1,2 @@
+# Studio 7 media
+Media lists use R2 cursors, 100 objects per page, explicitly loaded. Search filters the loaded pages. Optional client-side WebP optimization for JPEG and WebP over 300 KB (max 1920 px, quality .86, only if smaller). PNG preserved, original MP4 preserved. Optional video cover generated locally (1280px, WebP), uploaded to private R2 if no cover selected. Decoding failures do not invalidate original upload. No transcoding/ABR or new paid services. 100 MiB upload cap remains. Studio JSON bodies streamed with byte limit.
