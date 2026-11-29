@@ -25,7 +25,7 @@ export function icon(name, className = '') {
 }
 
 export function iconScripts() {
-  return ['icons.js', 'adapter.js'].map(name => `<script defer src="/assets/public-icons/${name}?v=${PUBLIC_ICON_VERSION}"></script>`).join('');
+  return ['icons.js', 'adapter.js'].map(name => `<script defer src="/assets/public-icons/${name}?v=${PUBLIC_ICON_VERSION}-newsroom2"></script>`).join('');
 }
 
 // These resources are public presentation assets. They never initialize or
@@ -39,7 +39,7 @@ export function iconAssetResponse(request) {
   const asset = PUBLIC_ICON_ASSETS[name], etag = `"${asset.sha256}"`;
   const headers = {
     'Content-Type': asset.type,
-    'Cache-Control': url.searchParams.get('v') === PUBLIC_ICON_VERSION
+    'Cache-Control': url.searchParams.get('v') === `${PUBLIC_ICON_VERSION}-newsroom2`
       ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
     'ETag': etag,
     'X-Content-Type-Options': 'nosniff',
@@ -47,6 +47,6 @@ export function iconAssetResponse(request) {
   };
   const matches = (request.headers.get('If-None-Match') || '').split(',').map(value => value.trim().replace(/^W\//, ''));
   if (matches.includes(etag) || matches.includes('*')) return new Response(null, { status: 304, headers });
-  headers['Content-Length'] = String(asset.bytes);
+  // Worker runtime calculates Content-Length.
   return new Response(request.method === 'HEAD' ? null : asset.text, { headers });
 }
