@@ -1,4 +1,5 @@
 import { PUBLIC_ICON_ASSETS, PUBLIC_ICON_VERSION } from './vendor/public-icons/assets.generated.js';
+import { NEWSROOM_ICON_ADAPTER } from './icon-motion.js';
 import { STATIC_ICONS } from './vendor/public-icons/static.generated.js';
 
 export { PUBLIC_ICON_VERSION };
@@ -25,7 +26,7 @@ export function icon(name, className = '') {
 }
 
 export function iconScripts() {
-  return ['icons.js', 'adapter.js'].map(name => `<script defer src="/assets/public-icons/${name}?v=${PUBLIC_ICON_VERSION}-newsroom2"></script>`).join('');
+  return ['icons.js', 'adapter.js'].map(name => `<script defer src="/assets/public-icons/${name}?v=${PUBLIC_ICON_VERSION}-newsroom3"></script>`).join('');
 }
 
 // These resources are public presentation assets. They never initialize or
@@ -36,10 +37,10 @@ export function iconAssetResponse(request) {
   if (!url.pathname.startsWith(prefix)) return null;
   const name = url.pathname.slice(prefix.length);
   if (!Object.hasOwn(PUBLIC_ICON_ASSETS, name)) return null;
-  const asset = PUBLIC_ICON_ASSETS[name], etag = `"${asset.sha256}"`;
+  const asset = name === 'adapter.js' ? { ...PUBLIC_ICON_ASSETS[name], text: NEWSROOM_ICON_ADAPTER, sha256: 'newsroom-adapter-20261129-14' } : PUBLIC_ICON_ASSETS[name], etag = `"${asset.sha256}"`;
   const headers = {
     'Content-Type': asset.type,
-    'Cache-Control': url.searchParams.get('v') === `${PUBLIC_ICON_VERSION}-newsroom2`
+    'Cache-Control': url.searchParams.get('v') === `${PUBLIC_ICON_VERSION}-newsroom3`
       ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
     'ETag': etag,
     'X-Content-Type-Options': 'nosniff',
