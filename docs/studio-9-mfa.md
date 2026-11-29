@@ -1,0 +1,6 @@
+# Studio authenticator setup
+1. Apply migrations/0006_staff_mfa.sql in D1.
+2. Generate a random 32-byte key locally (openssl rand -hex 32 or a secure password manager). Add it as a Worker **secret** named STUDIO_MFA_KEY (64 hex characters). Never commit or send it. Keep an offline backup; changing/removing the key breaks enrolled staff authentication. Do not remove the staff_mfa table. Owner token remains separate and is not protected by this feature.
+3. Staff: Security > Authenticator, enter access key, generate manual Base32 key, add a time-based six-digit 30-second account to authenticator app, confirm. Save eight one-use recovery codes. Other sessions revoked. No QR or external provider.
+4. Login: access key plus authenticator code or recovery code. Replay prevention and five attempts per fixed five-minute window after key validation. Not phishing-resistant; deploy edge rate limiting too. Owner can reset MFA by rotating staff access key and revoking sessions; verify staff identity first.
+5. Existing staff work before migration if secret is not configured and table does not exist. Once secret configured, missing schema fails closed; encrypted accounts cannot login without key. MFA reset requires migration. No email/SMS service. Test on non-owner staff before rollout.
