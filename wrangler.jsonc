@@ -11,5 +11,11 @@
       "database_id": "7b92a73c-bb2c-4268-a26a-e64813939f3e",
       "migrations_dir": "migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "NEWSROOM_MEDIA",
+      "bucket_name": "sautilink-newsroom-media"
+    }
   ]
 }
