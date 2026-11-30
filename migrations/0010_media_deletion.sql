@@ -23,3 +23,8 @@ WHEN EXISTS(SELECT 1 FROM media_deletions WHERE media_key IN (
  json_extract(NEW.body_json,'$.video.key')
 ))
 BEGIN SELECT RAISE(ABORT,'Media is reserved for deletion or deleted'); END;
+
+CREATE TABLE IF NOT EXISTS removed_builtin_articles (
+ slug TEXT PRIMARY KEY,
+ removed_at TEXT NOT NULL
+);
