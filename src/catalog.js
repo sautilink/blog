@@ -1,4 +1,5 @@
 import { rowToPost } from "./studio.js";
+import { articleDate, sitemapIndex, sitemapResponse, sitemapUrlSet } from "./seo.js";
 const categories=["Product Updates","Guides","Creators","Privacy","Security","Company","Press","Research","Community"];
 export function catalogFilters(u){const get=k=>u.searchParams.get(k)||"",rawPage=Number(get("page")||1);return {q:get("q").trim().slice(0,200),topic:categories.includes(get("topic"))?get("topic"):"",language:["en","sw"].includes(get("lang"))?get("lang"):"",tag:get("tag").trim().toLowerCase().slice(0,32),order:get("sort")==="newest"?"newest":"relevance",mode:get("mode")==="fulltext"?"fulltext":"standard",page:Number.isSafeInteger(rawPage)&&rawPage>0?rawPage:1}}
 export const categoryRoutes={news:"",updates:"Product Updates",guides:"Guides",creators:"Creators",privacy:"Privacy",security:"Security",company:"Company",press:"Press",community:"Community",research:"Research",changelog:"",stories:""};
@@ -12,13 +13,38 @@ export function ftsQuery(filters,initial,now){const expression=fullTextExpressio
 export async function catalogPage(db,initial,filters,kind){const now=new Date().toISOString(),effective=Object.hasOwn(categoryRoutes,kind)?{...filters,q:"",topic:kind==="guides"?"":categoryRoutes[kind],language:"",tag:""}:filters;let fallback=false;const execute=async q=>{const count=await db.prepare(q.countSQL).bind(...q.countArgs).first(),total=Number(count?.total||0),pages=Math.max(1,Math.ceil(total/24)),page=Math.min(filters.page,pages);const {results}=await db.prepare(q.pageSQL).bind(...q.pageArgs,24,(page-1)*24).all();const bySlug=new Map(initial.map(x=>[x.slug,x]));return {items:results.map(x=>x.bundled?bySlug.get(x.slug):rowToPost(x)).filter(Boolean),count:total,page,pages}};if(kind==="search"&&filters.mode==="fulltext"&&filters.q){const q=ftsQuery(effective,initial,now);if(q){try{return {...await execute(q),mode:"fulltext"}}catch(e){if(!/no such table:\s*(?:main\.)?newsroom_search/i.test(String(e?.message)))throw e;fallback=true}}}return {...await execute(catalogQuery(effective,initial,now,kind)),mode:"standard",fallback}}
 export async function discoverTopics(db,initial){const now=new Date().toISOString(),{results}=await db.prepare(cte+" SELECT category,COUNT(*) AS total FROM filtered GROUP BY category ORDER BY total DESC,category ASC").bind(base(initial),now,"","","","","","").all();const {results:tags}=await db.prepare(cte+" SELECT t.value AS tag,COUNT(*) AS total FROM filtered JOIN json_each(filtered.body_json,'$.tags') t WHERE t.type='text' GROUP BY t.value ORDER BY total DESC,t.value ASC LIMIT 30").bind(base(initial),now,"","","","","","").all();return {topics:results,tags}}
 
-const SITE="https://blog.sautilink.com",CHUNK=1000;
-const publicWhere="status='published' AND published_at IS NOT NULL AND published_at<=?";
-const xml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
-const xmlResponse=body=>new Response('<?xml version="1.0" encoding="UTF-8"?>'+body,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public,max-age=60,s-maxage=300","X-Content-Type-Options":"nosniff"}});
-export async function sitemapCatalog(req,db,initial){const path=new URL(req.url).pathname,now=new Date().toISOString(),exclude=JSON.stringify(initial.map(x=>x.slug)),where=publicWhere+" AND slug NOT IN (SELECT value FROM json_each(?))";const total=Number((await db.prepare("SELECT COUNT(*) AS total FROM articles WHERE "+where).bind(now,exclude).first())?.total||0),pages=Math.ceil(total/CHUNK);
-if(path==="/sitemap.xml")return xmlResponse('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>'+SITE+'/sitemap-pages.xml</loc></sitemap>'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+SITE+'/sitemap-articles-'+(i+1)+'.xml</loc></sitemap>').join("")+'</sitemapindex>');
-const page=Number(path.match(/^\/sitemap-articles-([1-9]\d*)\.xml$/)?.[1]);if(!Number.isSafeInteger(page)||page<1||page>pages)return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
-const {results}=await db.prepare("SELECT slug,published_at,updated_at FROM articles WHERE "+where+" ORDER BY published_at DESC,slug ASC LIMIT ? OFFSET ?").bind(now,exclude,CHUNK,(page-1)*CHUNK).all();return xmlResponse('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+results.map(a=>'<url><loc>'+SITE+'/article/'+xml(a.slug)+'</loc><lastmod>'+xml((a.updated_at||a.published_at).slice(0,10))+'</lastmod></url>').join("")+'</urlset>')}
+const publicWhere = "status='published' AND published_at IS NOT NULL AND published_at<=?";
+const sitemapWhere = publicWhere + " AND slug NOT IN (SELECT value FROM json_each(?))";
+const sitemapParams = bundled => [new Date().toISOString(), JSON.stringify(bundled.map(post => post.slug))];
+const SITEMAP_CHUNK = 1000;
+
+export async function sitemapArticleTopics(db, bundled) {
+  const { results } = await db.prepare(
+    "SELECT DISTINCT category,type FROM articles WHERE " + sitemapWhere
+  ).bind(...sitemapParams(bundled)).all();
+  return results;
+}
+
+export async function sitemapCatalog(req, db, bundled) {
+  const path = new URL(req.url).pathname;
+  const params = sitemapParams(bundled);
+  const count = await db.prepare("SELECT COUNT(*) AS total FROM articles WHERE " + sitemapWhere).bind(...params).first();
+  const pages = Math.ceil(Number(count?.total || 0) / SITEMAP_CHUNK);
+  if (path === "/sitemap.xml") {
+    const articleMaps = Array.from({ length: pages }, (_, index) => "/sitemap-articles-" + (index + 1) + ".xml");
+    return sitemapResponse(sitemapIndex(["/sitemap-pages.xml", ...articleMaps]));
+  }
+  const page = Number(path.match(/^\/sitemap-articles-([1-9]\d*)\.xml$/)?.[1]);
+  if (!Number.isSafeInteger(page) || page < 1 || page > pages) {
+    return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  }
+  const { results } = await db.prepare(
+    "SELECT slug,published_at,updated_at FROM articles WHERE " + sitemapWhere + " ORDER BY published_at DESC,slug ASC LIMIT ? OFFSET ?"
+  ).bind(...params, SITEMAP_CHUNK, (page - 1) * SITEMAP_CHUNK).all();
+  return sitemapResponse(sitemapUrlSet(results.map(article => ({
+    path: "/article/" + article.slug,
+    modified: articleDate(article.updated_at) || articleDate(article.published_at),
+  }))));
+}
 
 export async function trendingPosts(db,initial,days=7){const now=new Date().toISOString(),start=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10),end=now.slice(0,10);const sql=cte+", hits AS (SELECT slug,SUM(views) AS requests FROM article_daily_views WHERE day>=? AND day<=? GROUP BY slug) SELECT filtered.*,hits.requests FROM filtered JOIN hits ON hits.slug=filtered.slug WHERE hits.requests>0 ORDER BY hits.requests DESC,published_at DESC,filtered.slug ASC LIMIT 8";const {results}=await db.prepare(sql).bind(base(initial),now,"","","","","","",start,end).all();const bySlug=new Map(initial.map(x=>[x.slug,x]));return results.map(x=>x.bundled?bySlug.get(x.slug):rowToPost(x)).filter(Boolean)}
