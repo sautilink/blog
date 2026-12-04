@@ -7,7 +7,7 @@ export const guideGroups = {
   "community": "Posti, Rooms na Shorts"
 };
 
-export const guidePosts = [
+const swahiliGuides = [
   {
     "slug": "how-to-ingia-kwenye-sautilink",
     "guideGroup": "access",
@@ -377,4 +377,308 @@ export const guidePosts = [
       "[Soma maelezo ya SautiLink](https://blog.sautilink.com/article/shorts-tab-simplified)"
     ]
   }
+];
+
+export const englishGuideGroups = {
+  access: "Accounts and sign-in", identity: "Profile verification",
+  merchant: "Merchants and Marketplace", support: "Support and privacy",
+  community: "Posts, Rooms and Shorts",
+};
+
+const englishAlt = {
+  "access": "Hands holding a phone by a window",
+  "identity": "A person reviewing their profile at a desk",
+  "merchant": "A shopkeeper using a phone in a shop",
+  "support": "A person at a computer with a notebook nearby",
+  "community": "Friends making a video on a phone"
+};
+
+const translations = [
+  [
+    "ingia-kwenye-sautilink",
+    "sign-in",
+    "How to sign in to SautiLink on the app and web",
+    "Find the right sign-in method and learn what to do if you get stuck.",
+    [
+      [
+        "Open the official sign-in page",
+        "Open the SautiLink app and choose **Log in**, or go to the [official sign-in page](https://sautilink.com/login) on the web. If you are new to SautiLink, [create an account](https://sautilink.com/signup)."
+      ],
+      [
+        "Choose your sign-in method",
+        "On the web, enter your email or username in **Email or username**, enter your password, then select **Log in**. To get a code by email, select **Log in with email code**. If you previously linked Google, Facebook or Microsoft, choose the corresponding option when it is shown."
+      ],
+      [
+        "Recover your password if needed",
+        "Check that you are using the right account and that your connection works. Select **Forgot password?** and follow the official recovery message sent to your email."
+      ]
+    ]
+  ],
+  [
+    "otp-haijafika",
+    "receive-otp",
+    "How to receive an OTP and what to do if it is delayed",
+    "Check the delivery method, use the newest code and keep your account safe.",
+    [
+      [
+        "Request a code on the official screen",
+        "On the [sign-in page](https://sautilink.com/login), choose **Log in with email code** for an email code. Check the email address. If your device offers SMS or WhatsApp, use the number linked to your account and check the country code."
+      ],
+      [
+        "Check before requesting another code",
+        "Check Inbox and Spam or Junk for email, or check SMS or WhatsApp according to the option you selected. Wait for the on-screen timer before choosing **Resend**, then enter the newest code on the official screen."
+      ],
+      [
+        "Keep the code private",
+        "Only enter a code for a request you started. If an unexpected code arrives, leave it unused and keep it private. If the problem continues, save the error message with the OTP hidden and [contact SautiLink](https://sautilink.com/contact)."
+      ]
+    ]
+  ],
+  [
+    "rejesha-akaunti",
+    "recover-account",
+    "How to recover access to your SautiLink account",
+    "Reset your password or get help if you no longer have access to your sign-in method.",
+    [
+      [
+        "Start with the official sign-in page",
+        "Go to [Log in](https://sautilink.com/login), choose the password recovery option and enter the email address linked to your account. Check Inbox and Spam or Junk. Use the recovery link from the request you started."
+      ],
+      [
+        "Recover your linked account first if needed",
+        "Try the sign-in method you used when you created your account. If the problem is with a connected provider, recover your access through that provider first."
+      ],
+      [
+        "Contact SautiLink if you are still locked out",
+        "Use the [official contact page](https://sautilink.com/contact). Include your username, device, the error message and what happened. Hide passwords, codes and recovery links in any screenshot."
+      ]
+    ]
+  ],
+  [
+    "omba-verification",
+    "request-verification",
+    "How to request verification on SautiLink",
+    "Choose your account type, prepare public evidence and track your application.",
+    [
+      [
+        "Open Verification in Settings",
+        "Sign in and open **Settings → Account → Verification**. If your account can submit an application, you will see **Request verification**."
+      ],
+      [
+        "Prepare the right evidence",
+        "Enter the requested details and explain why you are applying. Individuals can provide a supported public social profile or a news or blog article. A business, brand, entity or organisation must have at least one independent article about the applicant. Social profiles can provide additional evidence."
+      ],
+      [
+        "Submit and follow your application",
+        "Return to **Settings → Account → Verification** to check progress. Also check your email, including Spam or Junk. If the request is declined, check the guidance and any reapplication period shown in the account."
+      ]
+    ]
+  ],
+  [
+    "aina-za-verification",
+    "verification-types",
+    "SautiLink verification types and what each badge means",
+    "Find the right badge for an individual, business, brand, entity or organisation.",
+    [
+      [
+        "Individual verification",
+        "Choose **Individual** when applying for your own public identity. An individual badge is blue or white depending on your theme."
+      ],
+      [
+        "Business, Brand, Entity or Organisation",
+        "Choose the account type that matches the identity you represent. The orange or pink badge can identify a reviewed business, brand, government body, entity or organisation. Include at least one independent news or blog article about the applicant."
+      ],
+      [
+        "Merchant checkmark and certificate",
+        "Profile verification and merchant certification serve different purposes. To sell on Marketplace, follow the route for your business in the [Merchant Policies](https://sautilink.com/merchant-policies)."
+      ]
+    ]
+  ],
+  [
+    "merchant-wa-sautilink",
+    "become-a-merchant",
+    "How to become a SautiLink Merchant",
+    "Understand the verification routes for companies and eligible small entrepreneurs.",
+    [
+      [
+        "Start in the SautiLink app",
+        "Marketplace selling takes place in the app. Read the published Merchant Policies to identify the route for your business."
+      ],
+      [
+        "For companies and formal businesses",
+        "An owner or authorised representative supplies the requested business details, location, contact information, TIN and applicable documents. SautiLink reviews the documents and business location. Successful certification comes with the merchant checkmark and platform certificate."
+      ],
+      [
+        "For eligible small entrepreneurs without their own office",
+        "The policies provide a standard verification route for eligible small entrepreneurs. In the app, open **Settings → Account → Verification**. Once approved, follow the seller rules. The published policies state that SautiLink charges no verification or listing fees."
+      ]
+    ]
+  ],
+  [
+    "weka-bidhaa-marketplace",
+    "marketplace-listings",
+    "How to prepare a SautiLink Marketplace listing",
+    "Use accurate photos, a clear price and details buyers can rely on.",
+    [
+      [
+        "Check that you can sell",
+        "Open Marketplace in the app after completing the verification route that applies to you. If selling tools are missing after approval, [contact SautiLink](https://sautilink.com/contact)."
+      ],
+      [
+        "Describe what the buyer will get",
+        "Use photos you own or have permission to use. State the price, availability, condition, any important defects and exactly what the buyer receives."
+      ],
+      [
+        "Make delivery costs and conditions clear",
+        "Show relevant costs and terms before the buyer commits. Check the published rules on prohibited products and ensure the listing describes the actual item."
+      ]
+    ]
+  ],
+  [
+    "wasilisha-tatizo",
+    "get-support",
+    "How to report a problem to SautiLink support",
+    "Share the details the support team needs to understand and investigate the problem.",
+    [
+      [
+        "Write down what happened",
+        "Include the feature, date and time, device, app or browser version and steps leading to the problem. Copy the error message and explain what you expected."
+      ],
+      [
+        "Choose an official support channel",
+        "Use the [contact form](https://sautilink.com/contact), email support@sautilink.com or open WhatsApp Support from the official contact page. SautiLink says you can ask to speak to a human agent in WhatsApp."
+      ],
+      [
+        "Share screenshots safely",
+        "Hide passwords, OTPs, private conversations and payment details. For a post, account or message that may break the rules, also use the relevant **Report** option when available."
+      ]
+    ]
+  ],
+  [
+    "report-block-mute-appeal",
+    "report-block-mute-and-appeal",
+    "How to report, block, mute or appeal on SautiLink",
+    "Pick the right tool for unwanted contact, a rule violation or an enforcement decision.",
+    [
+      [
+        "Report content or activity",
+        "Open the menu for the post, account or message and choose **Report** if available. Select the reason, add relevant context and submit it for review."
+      ],
+      [
+        "Manage contact with Block or Mute",
+        "Use **Block** to limit interactions with an account. Use **Mute** to reduce what you see while leaving other interactions available."
+      ],
+      [
+        "Appeal an eligible moderation decision",
+        "If the notice says the decision can be appealed, open [Appeals](https://sautilink.com/appeals), explain why you are requesting a review and include relevant context."
+      ]
+    ]
+  ],
+  [
+    "faragha-na-data",
+    "manage-privacy-and-data",
+    "How to manage privacy and account data",
+    "Review your audience, manage contact and find the controls for data export or deletion.",
+    [
+      [
+        "Review your privacy settings",
+        "Sign in and open **Settings**. Review the available options for your profile, post audience, messaging and discoverability outside SautiLink. Check the audience before publishing."
+      ],
+      [
+        "Request a copy of your data",
+        "Find the data export control in account settings and follow the request status there. Store any downloaded file somewhere you can protect it."
+      ],
+      [
+        "Review the recovery window for account deletion",
+        "Request deletion in account settings and check the date shown. The account policy describes a 14-day period in which you can cancel the request before final processing."
+      ]
+    ]
+  ],
+  [
+    "chapisha-picha-video",
+    "publish-photo-video-poll",
+    "How to publish a photo, video or poll on SautiLink",
+    "Prepare a post, review its audience and check that you have permission to share the media.",
+    [
+      [
+        "Compose a post",
+        "Open the post composer and write your message. Add a photo, video or poll if that option is available on your account and device."
+      ],
+      [
+        "Check the preview and audience",
+        "Share media and audio you own or have permission to use. Check for visible personal information and review the selected audience. See the [Upload Guidelines](https://sautilink.com/upload-guidelines) for supported formats and limits."
+      ],
+      [
+        "Troubleshoot an upload",
+        "Check your connection, file type and size, then try again. If it still fails, send the error message and device details to [SautiLink support](https://sautilink.com/contact)."
+      ]
+    ]
+  ],
+  [
+    "rooms-na-ujumbe",
+    "rooms-and-messages",
+    "How to use Rooms and direct messages on SautiLink",
+    "Join a community, understand Room permissions and protect your conversations.",
+    [
+      [
+        "Find or join a Room",
+        "Search for a Room or open an invitation. Rooms can be public or private. If joining requires approval, follow the steps shown and read the Room rules."
+      ],
+      [
+        "Understand Room roles",
+        "Owners, admins and moderators may have different permissions for membership and activity. SautiLink’s platform rules also apply within Rooms."
+      ],
+      [
+        "Use direct messages thoughtfully",
+        "Open a conversation when the messaging option is available. Keep passwords, codes and sensitive details private. A recipient may save or share what you send."
+      ]
+    ]
+  ],
+  [
+    "tumia-shorts",
+    "use-shorts",
+    "How to use Shorts on SautiLink",
+    "Watch the app demo and find playback and reporting options.",
+    [
+      [
+        "Open Shorts in the app",
+        "Select **Shorts** if it appears in your version of the app. Browse clips and use the controls available for each video."
+      ],
+      [
+        "Check the clip menu",
+        "Open the three-dot menu. The official video for app version 1.1.11 shows examples including playback speed, captions where available and reporting a post."
+      ],
+      [
+        "Watch the app demo",
+        "Open the [official Shorts Tab Simplified video](https://blog.sautilink.com/article/shorts-tab-simplified). The layout can vary between app versions."
+      ]
+    ]
+  ]
+];
+
+const bySwahiliSlug = new Map(swahiliGuides.map(post => [post.slug, post]));
+const englishGuides = translations.map(([swSlug, enSlug, title, desc, sections]) => {
+  const original = bySwahiliSlug.get("how-to-" + swSlug);
+  return {
+    ...original,
+    slug: "how-to-" + enSlug,
+    alternateGuide: original.slug,
+    language: "en",
+    date: "December 4, 2026",
+    title,
+    desc,
+    guideAlt: englishAlt[original.guideGroup],
+    ...(original.guideVideo ? { guideVideo: "en-" + original.guideVideo } : {}),
+    body: [
+      ...sections.flatMap(([heading, text]) => ["## " + heading, text]),
+      "## Official guidance",
+      original.body.at(-1).replace("Soma maelezo ya SautiLink", "Read the official SautiLink guidance"),
+    ],
+  };
+});
+
+const englishByAlternate = new Map(englishGuides.map(post => [post.alternateGuide, post.slug]));
+export const guidePosts = [
+  ...englishGuides,
+  ...swahiliGuides.map(post => ({ ...post, alternateGuide: englishByAlternate.get(post.slug) })),
 ];
