@@ -14,10 +14,10 @@ import { posts as initialPosts } from "./content.js";
 import { studioRoute, publicPosts, publicPostBySlug } from "./studio.js";
 // Illustrative photos for the original public article previews.
 const previewPhotos = new Map(Object.entries({
-  "shorts-tab-simplified": ["shorts", "A person browsing short videos on a smartphone"],
+  "shorts-tab-simplified": ["shorts-video-still", "The Shorts menu in the SautiLink Android app, shown in the release video"],
   "introducing-sautilink-newsroom": ["newsroom", "A journalist working at a desk with a laptop and notebook"],
   "sautilink-1-1-9": ["update", "A person using a smartphone at an outdoor café"],
-  "privacy-controls": ["privacy", "A person reviewing settings on a smartphone"],
+  "privacy-controls": ["privacy-daladala", "A commuter keeping their phone screen private on a Dar es Salaam daladala"],
   "create-with-music": ["music", "A creator working with headphones, a microphone and a phone on a stand"],
   "getting-started": ["connect", "Two friends looking at a smartphone together"],
   "account-safety": ["security", "A phone showing a padlock symbol"],
