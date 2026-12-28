@@ -125,11 +125,11 @@ const swahiliGuides = [
     "guideVideo": "verification",
     "body": [
       "## Fungua Verification",
-      "Ingia, kisha fungua **Settings → Account → Verification**. Kama akaunti yako inaruhusiwa kutuma ombi, utaona **Request verification**.",
+      "Kuanzia 28 Desemba 2026, maombi yanatumwa kwenye app rasmi pekee; hayapatikani kwenye web au sessions nyingine. [Pakua app rasmi](https://app.sautilink.com/), ingia, kisha fungua **Settings → Account → Verification**. Kama akaunti yako inaruhusiwa kutuma ombi, utaona **Request verification**.",
       "## Chagua aina sahihi na ongeza ushahidi",
-      "Jaza taarifa zinazotakiwa na eleza sababu ya ombi. Kwa mtu binafsi, tumia wasifu wa umma unaokubalika au makala ya habari au blogu. Kwa kampuni, chapa, taasisi au shirika, ongeza angalau makala moja huru inayohusu mwombaji. Kiungo cha wasifu pekee hakikidhi hitaji hilo.",
+      "Kwenye form ya app rasmi, chagua aina ya mwombaji na category inayoendana nayo, nchi, barua pepe na namba ya simu. Weka angalau viungo viwili tofauti vya ushahidi wa umma. Kwenye fields za mitandao ya kijamii weka username pekee bila @ au URL. Kila akaunti ya mtandao wa kijamii unayotoa kama ushahidi lazima iwe Public, iwe na angalau wafuasi 1,000 na posts 3 zilizochapishwa. Akaunti za private hazikubaliki kama ushahidi wa mitandao ya kijamii. Individual atumie picha ya profile yenye sura yake halisia na lazima arekodi Video Selfie kwa kamera. Recording inaisha yenyewe ikifikia sekunde 5, kisha achague Upload au Retry. Aina zingine za mwombaji ziweke address na angalau makala moja huru inayomhusu mwombaji.",
       "## Tuma ombi na fuatilia hali yake",
-      "Rudi kwenye **Settings → Account → Verification** kuona hali. Kagua pia barua pepe, pamoja na Spam. Ombi likikataliwa, angalia maelekezo na muda wa kuomba tena unaoonyeshwa kwenye akaunti.",
+      "Utapokea jibu ndani ya siku 14 za kalenda baada ya kutuma ombi, kupitia barua pepe na arifa ndani ya app. Hifadhi Application ID yako na endelea kutumia SautiLink. Rudi kwenye **Settings → Account → Verification** kufuatilia hali. Jibu linaweza kuwa kukubaliwa, kukataliwa au kuombwa taarifa zaidi.",
       "## Chanzo rasmi",
       "[Soma maelezo ya SautiLink](https://sautilink.com/verify)"
     ]
@@ -488,11 +488,11 @@ const translations = [
       ],
       [
         "Prepare the right evidence",
-        "Enter the requested details and explain why you are applying. Individuals can provide a supported public social profile or a news or blog article. A business, brand, entity or organisation must have at least one independent article about the applicant. Social profiles can provide additional evidence."
+        "The updated form in the next Android release requires at least two distinct public evidence links, contact email and phone number, country and a category matching your applicant type. Enter social usernames without @ or a website URL. Each social account you provide must be Public, with at least 1,000 followers and 3 published posts. Private accounts are not accepted as social evidence. Individuals must have a real-face profile photo and must record a private Video Selfie using the camera. Recording stops automatically at 5 seconds, followed by Upload or Retry. A business, brand, entity or organisation must provide its address and at least one independent article about the applicant."
       ],
       [
         "Submit and follow your application",
-        "Return to **Settings → Account → Verification** to check progress. Also check your email, including Spam or Junk. If the request is declined, check the guidance and any reapplication period shown in the account."
+        "You will receive a response within 14 calendar days by email and in-app notifications. Keep your Application ID and continue using SautiLink. Return to **Settings → Account → Verification** to check progress. The response may approve, reject or request more information."
       ]
     ]
   ],
